@@ -10,7 +10,7 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: mctechnology17
       url-base: https://github.com/mctechnology17
-    - name: niupokemon-art          # <-- 新增：你自己 fork 的 remote  11  
+    - name: niupokemon-art          # <-- 新增：你自己 fork 的 remote  1  
       url-base: https://github.com/niupokemon-art
     - name: srwi # <-- required for KeyPeek module
       url-base: https://github.com/srwi
