@@ -151,7 +151,6 @@
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
-    };
         MO6 {
             display-name = "CSP3";
             bindings = <
@@ -163,4 +162,5 @@
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
+    };
 };
