@@ -138,6 +138,7 @@
             >;
 
             label = "CSP";
+            sensor-bindings = <&inc_dec_kp 0 0>;
         };
 
         MO5 {
@@ -149,6 +150,7 @@
             >;
 
             label = "CSP2";
+            sensor-bindings = <&inc_dec_kp 0 0>;
         };
 
         MO6 {
@@ -160,6 +162,7 @@
             >;
 
             label = "CSP3";
+            sensor-bindings = <&inc_dec_kp 0 0>;
         };
     };
 };
