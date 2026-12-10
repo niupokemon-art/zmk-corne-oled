@@ -40,6 +40,24 @@
             bindings = <&kp LEFT_SHIFT>, <&kp CAPS>;
         };
 
+        td_mo12: td_mo12 {
+            compatible = "zmk,behavior-tap-dance";
+            display-name = "Tapdance 1";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+            bindings = <&mo 1>, <&mo 2>;
+        };
+
+         mt_csp_c: mt_csp_c {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "CSP MT C";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <165>;
+            quick-tap-ms = <120>;
+            bindings = <&kp>, <&kp>;
+        };
+
         rsr_trans: rsr_trans {
             compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -52,6 +70,30 @@
             tap-ms = <5>;
             cw-binding = <&kp C_VOL_UP>;
             ccw-binding = <&kp C_VOL_DN>;
+        };
+
+        rsr_csp: rsr_csp {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <0>;
+            cw-binding = <&kp RBKT>;
+            ccw-binding = <&kp LBKT>;
+        };
+
+        rsr_csp2: rsr_csp2 {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <5>;
+            cw-binding = <&msc SCRL_DOWN>;
+            ccw-binding = <&msc SCRL_UP>;
+        };
+
+        rsr_csp3: rsr_csp3 {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <5>;
+            cw-binding = <&kp LC(SQT)>;
+            ccw-binding = <&kp LC(SEMI)>;
         };
     };
 
@@ -76,6 +118,11 @@
             bindings = <&soft_off>;
             key-positions = <1 15 29>;
         };
+         tog_csp {
+            bindings = <&tog 4>;
+            key-positions = <43 44>;
+            layers = <0 1 2 3 4 5 6>;
+        };
     };
 
     keymap {
@@ -84,10 +131,10 @@
         MO0 {
             display-name = "QWERTY";
             bindings = <
-&kp TAB    &kp Q  &kp W  &kp E     &kp R  &kp T                               &kp UP                &kp Y        &kp U  &kp I      &kp O    &kp P     &kp BSPC
-&td0       &kp A  &kp S  &kp D     &kp F  &kp G                     &kp LEFT  &kp ENTER  &kp RIGHT  &kp H        &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
-&kp LCTRL  &kp Z  &kp X  &kp C     &kp V  &kp B        &kp SPACE              &kp DOWN              &kp N        &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp ESC
-                         &kp LGUI  &mo 1  &lt 3 SPACE                                               &lt 3 ENTER  &mo 2  &kp RALT
+&kp TAB    &kp Q  &kp W  &kp E     &kp R      &kp T                               &kp UP                &kp Y        &kp U           &kp I      &kp O    &kp P     &kp BSPC
+&td0       &kp A  &kp S  &kp D     &kp F      &kp G                     &kp LEFT  &kp ENTER  &kp RIGHT  &kp H        &kp J           &kp K      &kp L    &kp SEMI  &kp SQT
+&kp LCTRL  &kp Z  &kp X  &kp C     &kp V      &kp B        &kp C_MUTE             &kp DOWN              &kp N        &kp M           &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
+                         &kp LGUI  &td_mo12   &kp LALT                                                  &mo 3        &mt RGUI SPACE  &kp RET
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -96,10 +143,10 @@
         MO1 {
             display-name = "NUMBER";
             bindings = <
-&trans  &kp N1           &kp N2          &kp N3        &kp N4        &kp N5                                         &mmv MOVE_UP                     &kp N6           &kp N7           &kp N8           &kp N9           &kp N0    &kp BSPC
-&trans  &bt BT_CLR_ALL   &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3                   &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp LEFT         &kp DOWN         &kp UP           &kp RIGHT        &kp HOME  &kp PG_UP
-&trans  &rgb_ug RGB_OFF  &rgb_ug RGB_ON  &trans        &trans        &rgb_ug RGB_EFF  &kp C_MUTE                    &mmv MOVE_DOWN                   &rgb_ug RGB_EFR  &rgb_ug RGB_SPI  &rgb_ug RGB_BRI  &rgb_ug RGB_BRD  &kp END   &kp PG_DN
-                                         &trans        &trans        &trans                                                                          &kp INS          &kp DEL          &trans
+&rgb_ug RGB_SAI  &kp N1          &kp N2        &kp N3        &kp N4        &kp N5                                     &mmv MOVE_UP                     &kp N6     &kp N7     &kp N8     &kp N9     &kp N0    &kp BSPC
+&rgb_ug RGB_SAD  &bt BT_CLR_ALL  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3               &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp MINUS  &kp EQUAL  &kp LBKT   &kp RBKT   &kp BSLH  &kp GRAVE
+&rgb_ug RGB_BRI  &rgb_ug RGB_BRD &none         &none         &kp LC(LA(A)) &kp PSCRN     &rgb_ug RGB_TOG              &mmv MOVE_DOWN                   &kp UNDER  &kp PLUS   &kp LBRC   &kp RBRC   &kp PIPE  &kp TILDE
+                                               &none         &none         &kp RET                                                                     &kp ESC    &none      &none
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -108,10 +155,10 @@
         MO2 {
             display-name = "SYMBOL";
             bindings = <
-&trans  &kp EXCL      &kp AT        &kp HASH   &kp DLLR   &kp PRCNT                            &mmv MOVE_UP                     &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR  &kp RPAR  &kp BSPC
-&trans  &bt BT_CLR    &mkp LCLK     &mkp MCLK  &mkp RCLK  &mkp MB4             &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp MINUS  &kp EQUAL  &kp LBKT   &kp RBKT  &kp BSLH  &kp GRAVE
-&trans  &out OUT_USB  &out OUT_BLE  &none      &none      &mkp MB5   &trans                    &mmv MOVE_DOWN                   &kp UNDER  &kp PLUS   &kp LBRC   &kp RBRC  &kp PIPE  &kp TILDE
-                                    &trans     &trans     &kp SPACE                                                             &kp RET    &trans     &trans
+&trans  &kp EXCL      &kp AT        &kp HASH   &kp DLLR   &kp PRCNT                            &mmv MOVE_UP                     &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR  &kp RPAR   &kp BSPC
+&trans  &bt BT_CLR    &mkp LCLK     &mkp MCLK  &mkp RCLK  &mkp MB4             &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &none      &none      &none      &kp INS   &kp HOME   &kp PG_UP
+&trans  &out OUT_USB  &out OUT_BLE  &none      &none      &mkp MB5   &none                     &mmv MOVE_DOWN                   &none      &none      &none      &none     &kp LS(END) &kp LS(PG_DN)
+                                    &none      &none      &kp SPACE                                                             &kp RET    &none      &none
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -121,9 +168,9 @@
             display-name = "Fn";
             bindings = <
 &studio_unlock  &kp F1      &kp F2     &kp F3       &kp F4     &kp F5                                  &mmv MOVE_UP                     &kp F6       &kp F7     &kp F8       &kp F9      &kp F10          &kp F11
-&trans          &trans      &mkp LCLK  &mkp MCLK    &mkp RCLK  &mkp MB4                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &bootloader  &mkp LCLK  &mkp MCLK    &mkp RCLK   &kp PRINTSCREEN  &kp F12
-&trans          &sys_reset  &trans     &bootloader  &trans     &mkp MB5  &kp C_MUTE                    &mmv MOVE_DOWN                   &trans       &trans     &bootloader  &sys_reset  &kp SCROLLLOCK   &kp PAUSE_BREAK
-                                       &trans       &trans     &trans                                                                   &trans       &trans     &trans
+&none           &none       &mkp LCLK  &mkp MCLK    &mkp RCLK  &mkp MB4                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &bootloader  &mkp LCLK  &mkp MCLK    &mkp RCLK   &kp PRINTSCREEN  &kp F12
+&none           &sys_reset  &none      &bootloader  &none      &mkp MB5  &to 0                         &mmv MOVE_DOWN                   &none        &none      &bootloader  &sys_reset  &kp SCROLLLOCK   &kp PAUSE_BREAK
+                                       &none        &none      &none                                                                    &none        &kp DEL    &none
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -132,10 +179,10 @@
         MO4 {
             display-name = "CSP";
             bindings = <
-&studio_unlock  &kp F1      &kp F2     &kp F3       &kp F4     &kp F5                                  &mmv MOVE_UP                     &kp F6       &kp F7     &kp F8       &kp F9      &kp F10          &kp F11
-&trans          &trans      &mkp LCLK  &mkp MCLK    &mkp RCLK  &mkp MB4                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &bootloader  &mkp LCLK  &mkp MCLK    &mkp RCLK   &kp PRINTSCREEN  &kp F12
-&trans          &sys_reset  &trans     &bootloader  &trans     &mkp MB5  &kp C_MUTE                    &mmv MOVE_DOWN                   &trans       &trans     &bootloader  &sys_reset  &kp SCROLLLOCK   &kp PAUSE_BREAK
-                                       &trans       &trans     &trans                                                                   &trans       &trans     &trans
+&mt LC(LALT) LC(LS(R))  &kp D  &kp LC(T)              &kp V          &kp G     &mt LC(Q) LC(U)                            &kp UP                &trans  &trans     &trans   &trans  &trans  &kp BSPC
+&kp LSHFT               &kp Z  &kp K                  &kp E          &kp P     &kp B                              &kp LEFT  &kp ENTER  &kp RIGHT  &trans  &trans     &trans   &trans  &trans  &trans
+&kp LCTRL               &kp X  &mt_csp_c LC(LSHFT) C  &mt LC(H) H    &kp LALT  &mt LSHFT RET   &none                        &kp DOWN              &trans  &trans     &trans   &trans  &trans  &trans
+                                                      &kp SPACE      &lt 6 LC(Z)  &mo 5                                                           &mo 6   &kp SPACE  &kp RET
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -143,10 +190,10 @@
         MO5 {
             display-name = "CSP2";
             bindings = <
-&studio_unlock  &kp F1      &kp F2     &kp F3       &kp F4     &kp F5                                  &mmv MOVE_UP                     &kp F6       &kp F7     &kp F8       &kp F9      &kp F10          &kp F11
-&trans          &trans      &mkp LCLK  &mkp MCLK    &mkp RCLK  &mkp MB4                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &bootloader  &mkp LCLK  &mkp MCLK    &mkp RCLK   &kp PRINTSCREEN  &kp F12
-&trans          &sys_reset  &trans     &bootloader  &trans     &mkp MB5  &kp C_MUTE                    &mmv MOVE_DOWN                   &trans       &trans     &bootloader  &sys_reset  &kp SCROLLLOCK   &kp PAUSE_BREAK
-                                       &trans       &trans     &trans                                                                   &trans       &trans     &trans
+&none      &kp PSCRN      &kp LC(X)  &kp LC(E)      &kp LC(G)      &kp LA(DEL)                    &none         &none  &none  &none  &none  &none  &none
+&none      &kp LC(LA(A))  &kp LC(V)  &kp LS(LA(E))  &kp LC(D)      &kp DEL                 &none  &none  &none  &none  &none  &none  &none  &none  &none
+&kp LC(S)  &none          &kp LC(C)  &kp LC(LS(E))  &kp LC(LS(I))  &mkp RCLK    &none             &none         &none  &none  &none  &none  &none  &none
+                                     &kp I          &kp L          &none                                        &none  &none  &none
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -154,10 +201,10 @@
         MO6 {
             display-name = "CSP3";
             bindings = <
-&studio_unlock  &kp F1      &kp F2     &kp F3       &kp F4     &kp F5                                  &mmv MOVE_UP                     &kp F6       &kp F7     &kp F8       &kp F9      &kp F10          &kp F11
-&trans          &trans      &mkp LCLK  &mkp MCLK    &mkp RCLK  &mkp MB4                &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &bootloader  &mkp LCLK  &mkp MCLK    &mkp RCLK   &kp PRINTSCREEN  &kp F12
-&trans          &sys_reset  &trans     &bootloader  &trans     &mkp MB5  &kp C_MUTE                    &mmv MOVE_DOWN                   &trans       &trans     &bootloader  &sys_reset  &kp SCROLLLOCK   &kp PAUSE_BREAK
-                                       &trans       &trans     &trans                                                                   &trans       &trans     &trans
+&kp LC(LS(SQT))    &none  &none  &none     &kp UP    &kp BSPC                              &none         &none  &none  &none  &none  &none  &none
+&kp LC(LS(LA(G)))  &none  &none  &kp LEFT  &kp DOWN  &kp RIGHT                      &none  &none  &none  &none  &none  &none  &none  &none  &none
+&kp LC(LS(LA(A)))  &none  &none  &none     &none     &kp LS(LG(N))  &rgb_ug RGB_TOG        &none         &none  &none  &none  &none  &none  &none
+                                 &kp LC(LS(Z))  &none  &none                                             &none  &none  &none
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
